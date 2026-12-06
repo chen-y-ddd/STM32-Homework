@@ -269,7 +269,7 @@ if(Buf[0]==0xA5)
 		int angle=Buf[1];
 		uint32_t ccr=500+angle*2000/180;
 		__HAL_TIM_SET_COMPARE(&htim2,TIM_CHANNEL_1,ccr);
-		CDC_Transmit_FS(Buf,3);
+		CDC_Transmit_FS(&Buf[1],1);
 	}
 }
   USBD_CDC_SetRxBuffer(&hUsbDeviceFS, &Buf[0]);

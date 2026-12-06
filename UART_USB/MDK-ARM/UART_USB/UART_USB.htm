@@ -3,7 +3,7 @@
 <title>Static Call Graph - [UART_USB\UART_USB.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image UART_USB\UART_USB.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Fri Dec  4 13:50:06 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Sun Dec  6 11:29:31 2026
 <BR><P>
 <H3>Maximum Stack Usage =        208 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -1443,7 +1443,7 @@ Local Symbols
 <P><STRONG><a name="[13]"></a>CDC_Control_FS</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, usbd_cdc_if.o(.text.CDC_Control_FS))
 <BR>[Address Reference Count : 1]<UL><LI> usbd_cdc_if.o(.data.USBD_Interface_fops_FS)
 </UL>
-<P><STRONG><a name="[14]"></a>CDC_Receive_FS</STRONG> (Thumb, 126 bytes, Stack size 16 bytes, usbd_cdc_if.o(.text.CDC_Receive_FS))
+<P><STRONG><a name="[14]"></a>CDC_Receive_FS</STRONG> (Thumb, 128 bytes, Stack size 16 bytes, usbd_cdc_if.o(.text.CDC_Receive_FS))
 <BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = CDC_Receive_FS &rArr; USBD_CDC_ReceivePacket &rArr; USBD_LL_PrepareReceive &rArr; HAL_PCD_EP_Receive &rArr; USB_EPStartXfer
 </UL>
 <BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USBD_CDC_ReceivePacket
