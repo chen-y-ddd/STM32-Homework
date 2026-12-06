@@ -294,10 +294,8 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 				int angle=rx[1];
 				uint32_t ccr=500+angle*2000/180;
 			  __HAL_TIM_SET_COMPARE(&htim2,TIM_CHANNEL_1,ccr);
-				tx[0]=rx[0];
 				tx[1]=rx[1];
-				tx[2]=rx[2];
-				HAL_UART_Transmit(&huart1,tx,3,100);
+				HAL_UART_Transmit(&huart1,&tx[1],1,100);
 			}
 		}
 		HAL_UART_Receive_DMA(&huart1,rx,3);
