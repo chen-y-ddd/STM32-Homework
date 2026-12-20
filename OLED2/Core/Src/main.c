@@ -67,7 +67,7 @@ void can_send(int t100);
 void can_send(int t100)
 {
 	CAN_TxHeaderTypeDef tx;
-	uint8_t txdata[2];//content dai biao qie huan
+	uint8_t txdata[2];//chai cheng 2 byte
 	uint32_t txmailbox;
 	tx.StdId=0x123;//biao zhun ID
 	tx.ExtId=0;
@@ -75,8 +75,8 @@ void can_send(int t100)
 	tx.RTR=CAN_RTR_DATA;//shu ju zhen
 	tx.DLC=2;//shu ju chang du
 	tx.TransmitGlobalTime=DISABLE;
-	txdata[0]=(uint8_t)(t100>>8);
-	txdata[1]=(uint8_t)(t100 & 0xFF);
+	txdata[0]=(uint8_t)(t100>>8);//high 8
+	txdata[1]=(uint8_t)(t100 & 0xFF);//low 8
 	if(HAL_CAN_GetTxMailboxesFreeLevel(&hcan)>0)
 	{
 		HAL_CAN_AddTxMessage(&hcan,&tx,txdata,&txmailbox);//cun ru mailbox

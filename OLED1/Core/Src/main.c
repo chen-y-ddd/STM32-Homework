@@ -93,7 +93,7 @@ int main(void)
   MX_GPIO_Init();
   MX_CAN_Init();
   /* USER CODE BEGIN 2 */
-	OLED_Init();
+	OLED_Init();// chu shi hua
 	OLED_Clear();
 	OLED_Refresh();
 	CAN_FilterTypeDef can_filter;
@@ -103,7 +103,7 @@ int main(void)
 	can_filter.FilterIdHigh=0x0000;
 	can_filter.FilterIdLow=0x0000;
 	can_filter.FilterMaskIdHigh=0x0000;
-	can_filter.FilterMaskIdLow=0x0006;//jian cha IDE RTR
+	can_filter.FilterMaskIdLow=0x0006;
 	can_filter.FilterFIFOAssignment=CAN_RX_FIFO0;
 	can_filter.FilterActivation=ENABLE;
 	can_filter.SlaveStartFilterBank=14;
@@ -123,7 +123,7 @@ int main(void)
 		{
 			flag=0;
 			char data[20];
-			sprintf(data,"%.2f",rx_temp);
+			sprintf(data,"%.2f",rx_temp);//flaot to zi fu chuan
 			OLED_Clear();
 			OLED_ShowString (0,0,(u8*)data,16,1);
 			OLED_Refresh();
@@ -251,7 +251,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 		{
 			if(rx.StdId==0x123 && rx.DLC>=2)
 			{
-				int t100=(rxdata[0]<<8 | rxdata[1]);
+				int t100=(rxdata[0]<<8 | rxdata[1]);//he bing,zhuan huan wei int
 				rx_temp=t100/100.f;
 				flag=1;
 			}
